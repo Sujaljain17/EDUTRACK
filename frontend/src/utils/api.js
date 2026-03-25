@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 const getAuthHeader = () => {
     const token = localStorage.getItem('token');
@@ -22,7 +22,7 @@ const handleResponse = async (response) => {
 // Auth API
 export const authAPI = {
     login: async (email, password) => {
-        const response = await fetch(`${API_URL}/auth/login`, {
+        const response = await fetch(`${API_URL}/api/auth/login`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email, password })
@@ -31,7 +31,7 @@ export const authAPI = {
     },
 
     signup: async (name, email, password, studentId) => {
-        const response = await fetch(`${API_URL}/auth/signup`, {
+        const response = await fetch(`${API_URL}/api/auth/signup`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ name, email, password, studentId })
@@ -40,7 +40,7 @@ export const authAPI = {
     },
 
     verify: async () => {
-        const response = await fetch(`${API_URL}/auth/verify`, {
+        const response = await fetch(`${API_URL}/api/auth/verify`, {
             headers: getAuthHeader()
         });
         return response.json();
